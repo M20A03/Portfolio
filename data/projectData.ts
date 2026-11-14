@@ -569,9 +569,9 @@ export const projectData: ProjectData[] = [
     title: "Amazon Clone",
     subtitle: "E-Commerce Mockup Interface",
     description:
-      "A classic static e-commerce homepage layout mimicking Amazon's catalog grid, navigation headers, and responsive product columns.",
-    techStack: ["HTML", "CSS", "Responsive Layout"],
-    demoUrl: "https://shadow-fox-e-commerce.vercel.app/",
+      "A classic e-commerce storefront with spatial cart physics, navigation drawers, dynamic product filtering, and responsive catalog layouts.",
+    techStack: ["Next.js", "TypeScript", "Tailwind CSS", "React"],
+    demoUrl: "https://amazonclone-dusky.vercel.app/",
     githubUrl: "https://github.com/M20A03/Amazon-Clone",
     thumbnailAlt: "Amazon Clone Interface",
     category: "Frontend",
