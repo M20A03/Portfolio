@@ -242,8 +242,8 @@ function FlagshipSpatialDeck() {
         return <div key={title} className="flagship-deck__card" aria-hidden={distance !== 0} style={{transform: `translateX(${offset * 36}%) translateZ(${-distance * 120}px) rotateY(${-offset * 34}deg) rotateZ(${offset * 2}deg)`, opacity: distance > 2 ? 0 : distance === 0 ? 1 : .54, zIndex: 10 - distance}}><img src={src} alt="" loading="lazy" decoding="async" /></div>;
       })}
     </div>
-    <div className="flagship-deck__controls"><button type="button" onClick={() => move(-1)} aria-label="Previous item">←</button><div className="flagship-deck__caption" aria-live="polite"><small>{String(active + 1).padStart(2,"0")} / {String(items.length).padStart(2,"0")}</small><span>{items[active][0]}</span></div><button type="button" onClick={() => move(1)} aria-label="Next item">→</button></div>
-    <a className="flagship-deck__link" href={items[active][2]}>Explore more ↗</a>
+    <div className="flagship-deck__controls" onKeyDown={event => { if (event.key === "ArrowLeft" || event.key === "ArrowRight") { event.preventDefault(); move(event.key === "ArrowLeft" ? -1 : 1); } }}><button type="button" onClick={() => move(-1)} aria-label="Previous item">←</button><div className="flagship-deck__caption" aria-live="polite"><small>{String(active + 1).padStart(2,"0")} / {String(items.length).padStart(2,"0")}</small><span>{items[active][0]}</span></div><button type="button" onClick={() => move(1)} aria-label="Next item">→</button></div>
+    <a className="flagship-deck__link" href={items[active][2]}>Explore the project index ↗</a>
   </section>;
 }
 
@@ -266,8 +266,9 @@ function FlagshipScrollStory() {
       section.style.setProperty('--story-progress', String(p));
       panels.forEach((panel, i) => {
         const theta = i * Math.PI * .47 + p * Math.PI * 1.65;
-        const x = Math.sin(theta) * 230, z = Math.cos(theta) * 220;
-        const y = (i - (panels.length - 1) / 2) * 88 + (p - .5) * -135;
+        const radius = Math.min(280, el.clientWidth * .27);
+        const x = Math.sin(theta) * radius, z = Math.cos(theta) * 220;
+        const y = (i - (panels.length - 1) / 2) * 104 + (p - .5) * -170;
         panel.style.setProperty('--panel-motion', `translate3d(${x}px,${y}px,${z}px) rotateY(${theta * 180 / Math.PI}deg)`);
         panel.style.zIndex = String(Math.round(z + 250));
       });
