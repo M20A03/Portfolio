@@ -288,3 +288,45 @@
 @media (hover: none) {
   .glass-card-premium { backdrop-filter: none; -webkit-backdrop-filter: none; }
 }
+
+/* Editorial portfolio: lightweight depth, restrained motion and responsive polish. */
+.portfolio-hero-grid {
+  position:absolute; inset:0; pointer-events:none;
+  background-image: linear-gradient(to right, color-mix(in oklch,var(--border) 36%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in oklch,var(--border) 36%,transparent) 1px,transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 78% 45%,black,transparent 68%);
+  opacity:.55;
+}
+.portfolio-hero-copy h1 { text-wrap:balance; }
+.portfolio-portrait { position:relative; isolation:isolate; }
+.portfolio-portrait::before {
+  content:""; position:absolute; inset:-14px; z-index:-1;
+  border:1px solid color-mix(in oklch,var(--primary) 28%,var(--border));
+  border-radius:2rem;
+}
+.portfolio-portrait::after {
+  content:""; position:absolute; inset:-35px; z-index:-2;
+  background:radial-gradient(ellipse,color-mix(in oklch,var(--primary) 12%,transparent),transparent 72%);
+  pointer-events:none;
+}
+.portfolio-project-card { isolation:isolate; transition: transform .3s ease,box-shadow .3s ease,border-color .3s ease; }
+.portfolio-project-card::before {
+  content:""; position:absolute; inset:0 0 auto; height:2px; z-index:2; pointer-events:none;
+  background:linear-gradient(90deg,transparent,var(--primary),transparent);
+  opacity:0; transition:opacity .3s ease;
+}
+.portfolio-project-card:focus-within::before { opacity:1; }
+#projects h2 { text-wrap:balance; }
+#projects input { transition: border-color .2s ease,box-shadow .2s ease; }
+#projects input:focus { border-color:var(--primary); }
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  .portfolio-project-card:hover { transform:translateY(-4px); box-shadow:0 18px 44px -28px color-mix(in oklch,var(--foreground) 32%,transparent); }
+  .portfolio-project-card:hover::before { opacity:1; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .portfolio-project-card { transform:none !important; }
+}
+@media (max-width:639px) {
+  .portfolio-hero-grid { background-size:40px 40px; mask-image:radial-gradient(ellipse at 50% 20%,black,transparent 65%); }
+  .portfolio-portrait::before { inset:-8px; border-radius:1.65rem; }
+}
