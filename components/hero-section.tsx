@@ -1,26 +1,19 @@
 "use client";
 
-import { useEffect, useState, useRef, useCallback } from "react";
+import { useState, useRef, useCallback } from "react";
 import { ArrowDown, Github, Linkedin, Mail, Download, Briefcase, Code } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tooltip, TooltipTrigger, TooltipContent } from "@/components/ui/tooltip";
 import Image from "next/image";
-import { motion } from "framer-motion";
-
-const roles = [
-  "Full-Stack & MERN Developer",
-  "Applied AI & Knowledge Graphs",
-  "Full-Stack Web Engineering",
-  "Deep Learning & YOLOv11 Specialist",
-  "Cloud & SRE Infrastructure",
-];
+import { motion, useReducedMotion } from "framer-motion";
+import { projectData } from "@/data/projectData";
 
 const proofChips = [
-  "27 Engineering Projects",
+  `${projectData.length} Engineering Projects`,
   "Knowledge Graphs & AI Systems",
   "React 19 & Next.js 15",
-  "TypeScript (Strict Mode)",
+  "Identity, APIs & Data Engineering",
 ];
 
 function MagneticIcon({ children, className, ...props }: React.AnchorHTMLAttributes<HTMLAnchorElement> & { children: React.ReactNode }) {
@@ -28,6 +21,7 @@ function MagneticIcon({ children, className, ...props }: React.AnchorHTMLAttribu
   const [offset, setOffset] = useState({ x: 0, y: 0 });
 
   const handleMouse = useCallback((e: React.MouseEvent) => {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches || window.matchMedia("(hover: none)").matches) return;
     const el = ref.current;
     if (!el) return;
     const rect = el.getBoundingClientRect();
@@ -53,37 +47,12 @@ function MagneticIcon({ children, className, ...props }: React.AnchorHTMLAttribu
 }
 
 export function HeroSection() {
-  const [isVisible, setIsVisible] = useState(false);
-  const [roleIndex, setRoleIndex] = useState(0);
-  const [displayed, setDisplayed] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
+  const reduceMotion = useReducedMotion();
   const [avatarError, setAvatarError] = useState(false);
-
-  useEffect(() => {
-    setIsVisible(true);
-  }, []);
-
-  // Typewriter loop
-  useEffect(() => {
-    const current = roles[roleIndex];
-    let timeout: NodeJS.Timeout;
-
-    if (!isDeleting && displayed.length < current.length) {
-      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), Math.random() * 40 + 40);
-    } else if (!isDeleting && displayed.length === current.length) {
-      timeout = setTimeout(() => setIsDeleting(true), 2400);
-    } else if (isDeleting && displayed.length > 0) {
-      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 25);
-    } else if (isDeleting && displayed.length === 0) {
-      setIsDeleting(false);
-      setRoleIndex((prev) => (prev + 1) % roles.length);
-    }
-    return () => clearTimeout(timeout);
-  }, [displayed, isDeleting, roleIndex]);
 
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
-    if (element) element.scrollIntoView({ behavior: "smooth" });
+    if (element) element.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth" });
   };
 
   return (
@@ -92,15 +61,14 @@ export function HeroSection() {
       aria-label="Introduction & Overview"
       className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-20 sm:py-28 border-b border-border/60"
     >
+      <div aria-hidden="true" className="portfolio-hero-grid" />
       {/* Main bounded container preventing 4K over-stretching */}
       <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-12 w-full min-h-[500px] flex flex-col justify-center">
         <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-14">
 
           {/* LEFT: Core SEO & Action Column */}
           <div
-            className={`flex-1 text-center lg:text-left transition-all duration-700 ${
-              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-            }`}
+            className="flex-1 text-center lg:text-left min-w-0 portfolio-hero-copy"
           >
             {/* Status Pill */}
             <div className="flex justify-center lg:justify-start mb-5">
@@ -109,7 +77,7 @@ export function HeroSection() {
                 className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-primary/15 border-primary/30 text-primary text-xs sm:text-sm font-semibold backdrop-blur-md"
               >
                 <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                  <span className="motion-safe:animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
                   <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
                 </span>
                 Available for Full-Stack &amp; SRE Roles
@@ -124,18 +92,13 @@ export function HeroSection() {
               </span>
             </h1>
 
-            {/* Dynamic Animated Role Ticker */}
-            <div
-              className="text-xl sm:text-2xl md:text-3xl text-foreground font-semibold mb-4 min-h-[2.25rem] flex items-center justify-center lg:justify-start"
-              aria-live="polite"
-            >
-              <span>{displayed}</span>
-              <span className="animate-pulse text-primary ml-1" aria-hidden="true">|</span>
-            </div>
+            <p className="text-xl sm:text-2xl md:text-3xl text-primary font-semibold mb-4 tracking-tight">
+              Full-stack engineer. Applied AI builder.
+            </p>
 
             {/* H2 Semantic Punchy Tagline */}
             <h2 className="text-sm sm:text-base md:text-lg text-foreground/90 dark:text-slate-200 max-w-xl mx-auto lg:mx-0 mb-6 leading-relaxed font-normal">
-              Full-Stack &amp; MERN Developer building high-performance, accessible web platforms, research knowledge graphs, and AI-driven systems.
+              I build accessible web products, research knowledge graphs and AI-powered systems — with attention to architecture, reliability and the people using them.
             </h2>
 
             {/* Feature Proof Badges */}
@@ -169,7 +132,7 @@ export function HeroSection() {
                 className="w-full sm:w-auto px-7 py-6 text-sm sm:text-base font-semibold border-border/80 dark:border-white/25 hover:bg-secondary dark:hover:bg-white/10 hover:border-primary/70 transition-all hover:scale-105 active:scale-95 bg-card/80 dark:bg-slate-900/90 text-foreground dark:text-white gap-2 cursor-pointer shadow-md backdrop-blur-md focus-visible:ring-2 focus-visible:ring-primary"
               >
                 <Briefcase className="w-4 h-4" />
-                Hire Me / Freelance
+                Discuss a project
               </Button>
 
               <Button
@@ -212,8 +175,8 @@ export function HeroSection() {
 
           {/* RIGHT: Avatar with Explicit Width & Height */}
           <motion.div
-            className="flex-shrink-0"
-            initial={{ opacity: 0, scale: 0.9 }}
+            className="flex-shrink-0 portfolio-portrait"
+            initial={reduceMotion ? false : { opacity: 0, scale: 0.96 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, ease: "easeOut" }}
           >
@@ -259,7 +222,7 @@ export function HeroSection() {
         <div className="flex justify-center mt-12 sm:mt-16">
           <button
             onClick={() => scrollToSection("about")}
-            className="text-muted-foreground hover:text-primary transition-colors animate-bounce p-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary rounded-full"
+            className="text-muted-foreground hover:text-primary transition-colors motion-safe:animate-bounce p-2 cursor-pointer focus-visible:ring-2 focus-visible:ring-primary rounded-full"
             aria-label="Scroll down to About section"
           >
             <ArrowDown className="w-5 h-5" />
