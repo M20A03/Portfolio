@@ -1,4 +1,5 @@
 "use client";
+import { useRef as useFlagshipStoryRef, useEffect as useFlagshipStoryEffect } from "react";
 import { useState as useFlagshipDeckState } from "react";
 
 import { HeroSection } from "@/components/hero-section";
@@ -102,6 +103,7 @@ export function PortfolioContainer() {
       <SectionDivider />
 
       <motion.div {...sectionAnimation}>
+      <FlagshipScrollStory />
       <FlagshipSpatialDeck />
         <ProjectsSection />
       </motion.div>
@@ -242,5 +244,47 @@ function FlagshipSpatialDeck() {
     </div>
     <div className="flagship-deck__controls"><button type="button" onClick={() => move(-1)} aria-label="Previous item">←</button><div className="flagship-deck__caption" aria-live="polite"><small>{String(active + 1).padStart(2,"0")} / {String(items.length).padStart(2,"0")}</small><span>{items[active][0]}</span></div><button type="button" onClick={() => move(1)} aria-label="Next item">→</button></div>
     <a className="flagship-deck__link" href={items[active][2]}>Explore more ↗</a>
+  </section>;
+}
+
+// Scroll-driven visual story. Native page scroll, bounded scene, static mobile/reduced-motion gallery.
+function FlagshipScrollStory() {
+  const root = useFlagshipStoryRef<HTMLElement>(null);
+  const stage = useFlagshipStoryRef<HTMLDivElement>(null);
+  useFlagshipStoryEffect(() => {
+    const section = root.current, el = stage.current;
+    if (!section || !el) return;
+    const query = window.matchMedia('(min-width:900px) and (prefers-reduced-motion:no-preference)');
+    const panels = Array.from(el.querySelectorAll<HTMLElement>('.flagship-story__panel'));
+    let frame = 0, visible = true;
+    const render = () => {
+      frame = 0;
+      if (!query.matches || !visible) return;
+      const rect = el.getBoundingClientRect();
+      const distance = Math.max(1, rect.height - window.innerHeight * .76);
+      const p = Math.max(0, Math.min(1, (window.innerHeight * .12 - rect.top) / distance));
+      section.style.setProperty('--story-progress', String(p));
+      panels.forEach((panel, i) => {
+        const theta = i * Math.PI * .47 + p * Math.PI * 1.65;
+        const x = Math.sin(theta) * 230, z = Math.cos(theta) * 220;
+        const y = (i - (panels.length - 1) / 2) * 88 + (p - .5) * -135;
+        panel.style.setProperty('--panel-motion', `translate3d(${x}px,${y}px,${z}px) rotateY(${theta * 180 / Math.PI}deg)`);
+        panel.style.zIndex = String(Math.round(z + 250));
+      });
+    };
+    const schedule = () => { if (!frame && visible && query.matches) frame = window.requestAnimationFrame(render); };
+    const configure = () => { section.dataset.motion = query.matches ? 'on' : 'off'; schedule(); };
+    const observer = typeof IntersectionObserver !== 'undefined' ? new IntersectionObserver(entries => { visible = entries.some(entry => entry.isIntersecting); if (visible) schedule(); }, {rootMargin:'100px'}) : null;
+    observer?.observe(el);
+    configure(); query.addEventListener('change', configure);
+    window.addEventListener('scroll', schedule, {passive:true}); window.addEventListener('resize', schedule);
+    return () => { observer?.disconnect(); query.removeEventListener('change', configure); window.removeEventListener('scroll', schedule); window.removeEventListener('resize', schedule); if(frame) window.cancelAnimationFrame(frame); };
+  }, []);
+  return <section ref={root} className="flagship-story" aria-label="A closer look at the work.">
+    <style>{".flagship-story{position:relative;isolation:isolate;background:#101b21;color:#f0f5f0;padding:clamp(40px,7vw,92px) 18px;text-align:center;--story-progress:0}.flagship-story h2{font-size:clamp(2rem,5vw,4rem);font-weight:650;letter-spacing:-.045em;line-height:1.08;margin:10px auto 28px;max-width:18ch;color:inherit}.flagship-story>p{font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;opacity:.8}.flagship-story__stage{max-width:1050px;margin:auto;position:relative;min-width:0}.flagship-story__scene{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:12px;align-items:center}.flagship-story__panel{min-width:0;position:relative;aspect-ratio:4/3;margin:0;overflow:hidden;background:#8881;border:1px solid #8884;border-radius:8px}.flagship-story__panel img{height:100%;width:100%;object-fit:contain;display:block}.flagship-story__panel figcaption{position:absolute;inset:auto 0 0;padding:9px 12px;background:#121915dd;color:#fff;font-size:.75rem;text-align:left}.flagship-story__meter{height:2px;width:min(180px,50%);background:#8885;margin:28px auto 0;overflow:hidden}.flagship-story__meter:after{content:\"\";height:100%;display:block;background:currentColor;transform:scaleX(var(--story-progress));transform-origin:left}.flagship-story__skip{display:inline-block;margin:16px auto 0;color:inherit;text-decoration:underline;text-underline-offset:4px;font-size:.85rem}.flagship-story__skip:focus-visible{outline:2px solid currentColor;outline-offset:4px}.flagship-story__anchor{scroll-margin-top:90px}@media(min-width:900px) and (prefers-reduced-motion:no-preference){.flagship-story[data-motion=on] .flagship-story__stage{height:180vh;height:180svh}.flagship-story[data-motion=on] .flagship-story__scene{position:sticky;top:12vh;height:76vh;height:76svh;display:block;overflow:hidden;perspective:1100px;isolation:isolate}.flagship-story[data-motion=on] .flagship-story__panel{position:absolute;left:50%;top:50%;width:clamp(170px,29vw,410px);aspect-ratio:4/3;transform:translate(-50%,-50%) var(--panel-motion);transition:none;box-shadow:0 18px 60px #0003}.flagship-story[data-motion=on] .flagship-story__meter{position:sticky;bottom:16px}}@media(prefers-reduced-motion:reduce){.flagship-story__meter,.flagship-story__skip{display:none}}"}</style><p>SCROLL THROUGH THE PROJECTS</p><h2>A closer look at the work.</h2>
+    <a className="flagship-story__skip" href="#flagship-story-end">Skip visual showcase ↓</a>
+    <div className="flagship-story__stage" ref={stage}><div className="flagship-story__scene">
+      {[["Amazon Clone","/images/amazon-clone.png"],["LumiGlow","/images/lumi-glow.png"],["Credex","/images/credex.png"],["Fintech","/images/fintech.png"],["Pokedex Lite","/images/pokedex-lite.png"]].map(([label,src]) => <figure key={src} className="flagship-story__panel"><img src={src} alt={label} loading="lazy" decoding="async"/><figcaption>{label}</figcaption></figure>)}
+    </div><div className="flagship-story__meter" aria-hidden="true"/></div><div className="flagship-story__anchor" id="flagship-story-end" tabIndex={-1}/>
   </section>;
 }
