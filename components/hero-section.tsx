@@ -90,10 +90,10 @@ export function HeroSection() {
     <section
       id="hero"
       aria-label="Introduction & Overview"
-      className="relative min-h-[90vh] sm:min-h-screen flex items-center justify-center overflow-hidden py-16 sm:py-20"
+      className="relative min-h-[82svh] flex items-center justify-center overflow-hidden py-20 sm:py-28 border-b border-border/60"
     >
       {/* Main bounded container preventing 4K over-stretching */}
-      <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 md:px-8 w-full min-h-[500px] flex flex-col justify-center">
+      <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 md:px-12 w-full min-h-[500px] flex flex-col justify-center">
         <div className="flex flex-col-reverse lg:flex-row items-center justify-between gap-10 lg:gap-14">
 
           {/* LEFT: Core SEO & Action Column */}
@@ -117,9 +117,9 @@ export function HeroSection() {
             </div>
 
             {/* H1 Semantic Main Heading */}
-            <h1 className="text-4xl sm:text-5xl md:text-6xl font-black text-foreground mb-3 tracking-tight leading-[1.15]">
+            <h1 className="text-[clamp(2.8rem,6.5vw,6.5rem)] font-semibold text-foreground mb-5 tracking-[-0.055em] leading-[0.98]">
               Mayank Raj{" "}
-              <span className="bg-gradient-to-r from-primary via-blue-500 to-teal-400 bg-[length:200%_auto] bg-clip-text text-transparent animate-gradient">
+              <span className="text-foreground">
                 Gupta
               </span>
             </h1>
@@ -219,11 +219,11 @@ export function HeroSection() {
           >
             <div className="relative w-44 h-44 sm:w-56 sm:h-56 md:w-64 md:h-64 lg:w-80 lg:h-80">
               {/* Outer Pulsing Glow Ring */}
-              <div className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 via-blue-500/20 to-transparent blur-2xl animate-pulse pointer-events-none" />
+              <div className="absolute inset-0 rounded-[2rem] bg-primary/5 pointer-events-none" />
 
               {/* Gradient Border Frame */}
-              <div className="relative w-full h-full rounded-full bg-gradient-to-br from-primary to-primary/40 p-1 shadow-2xl shadow-primary/15">
-                <div className="w-full h-full rounded-full bg-background overflow-hidden flex items-center justify-center relative">
+              <div className="relative w-full h-full rounded-[1.5rem] bg-border p-px shadow-sm">
+                <div className="w-full h-full rounded-[1.5rem] bg-background overflow-hidden flex items-center justify-center relative">
                   {avatarError ? (
                     <span className="text-6xl select-none" aria-hidden="true">👨‍💻</span>
                   ) : (
@@ -233,7 +233,7 @@ export function HeroSection() {
                       width={320}
                       height={320}
                       priority
-                      className="object-cover w-full h-full rounded-full"
+                      className="object-cover w-full h-full rounded-[1.5rem]"
                       onError={() => setAvatarError(true)}
                     />
                   )}
@@ -242,12 +242,12 @@ export function HeroSection() {
 
               {/* Decorative Floating Status Rings */}
               <div
-                className="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-primary/80 border-2 border-background animate-bounce"
+                className="hidden"
                 style={{ animationDelay: "0.4s" }}
                 aria-hidden="true"
               />
               <div
-                className="absolute -bottom-1 -left-1 w-4 h-4 rounded-full bg-blue-500/70 border-2 border-background animate-bounce"
+                className="hidden"
                 style={{ animationDelay: "0.9s" }}
                 aria-hidden="true"
               />
