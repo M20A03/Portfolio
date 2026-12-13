@@ -8,7 +8,7 @@ import { projectData, type ProjectData } from "@/data/projectData";
 
 // Curated for software engineering, applied AI and full-stack recruiting.
 // Deliberately independent of repository update timestamps and stars.
-const featured = ["praxirence","nexus-scholar","christ-attendance","agricultural-vision-spectral-analytics","medishield","event-pictures","gmt-mart","credex"];
+const featured = ["praxirence","nexus-scholar","christ-attendance","agricultural-vision-spectral-analytics","medishield","event-pictures","roshan-enterprises","credex"];
 const ordered = [...featured.flatMap(slug => projectData.filter(p => p.slug === slug)), ...projectData.filter(p => !featured.includes(p.slug))];
 const filters = ["Selected work", "AI & research", "Full-stack", "Frontend", "Tools", "All projects"] as const;
 type Filter = typeof filters[number];
