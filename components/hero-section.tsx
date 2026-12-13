@@ -10,14 +10,14 @@ import { motion } from "framer-motion";
 
 const roles = [
   "Full-Stack & MERN Developer",
-  "AI Systems & Knowledge Graph Architect",
-  "Next.js 15 & React 19 Engineer",
+  "Applied AI & Knowledge Graphs",
+  "Full-Stack Web Engineering",
   "Deep Learning & YOLOv11 Specialist",
   "Cloud & SRE Infrastructure",
 ];
 
 const proofChips = [
-  "18+ Deployed Case Studies",
+  "27 Engineering Projects",
   "Knowledge Graphs & AI Systems",
   "React 19 & Next.js 15",
   "TypeScript (Strict Mode)",

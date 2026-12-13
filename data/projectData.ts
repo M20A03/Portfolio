@@ -1003,6 +1003,199 @@ export const projectData: ProjectData[] = [
         text: "Delivered an interactive, theme-rich landing page complete with mock registration and an assistant bot."
       }
     ]
+  },
+  {
+    "slug": "medishield",
+    "title": "MediShield",
+    "subtitle": "Offline healthcare privacy firewall",
+    "description": "Hackathon engineering project that removes identifying information from multilingual healthcare records while preserving clinical content. The pipeline runs offline on CPU without an LLM.",
+    "techStack": [
+      "Python",
+      "FastAPI",
+      "scikit-learn",
+      "RapidFuzz",
+      "React",
+      "TypeScript"
+    ],
+    "demoUrl": null,
+    "githubUrl": "https://github.com/M20A03/Yugaantar",
+    "thumbnailAlt": "MediShield privacy pipeline architecture",
+    "category": "Full-Stack",
+    "date": "Nov 2026",
+    "color": "from-emerald-500/20 to-teal-500/20",
+    "emoji": "",
+    "image": null,
+    "stats": "Offline CPU pipeline · Multilingual PII detection",
+    "highlights": [
+      "Processes clinical text, CSV/TSV and JSON/FHIR records",
+      "Frozen machine-learning artifacts and deterministic privacy rules",
+      "CLI, FastAPI service, React dashboard and QA test suites",
+      "Fail-safe quarantine and metadata sanitization"
+    ],
+    "outcome": "Demonstrates privacy-aware engineering with reproducible offline execution and documented privacy–utility trade-offs.",
+    "process": [
+      {
+        "title": "Problem",
+        "text": "Healthcare records can contain identifying data alongside essential medical information."
+      },
+      {
+        "title": "Architecture",
+        "text": "A policy-driven pipeline combines normalization, detection, sanitization and validation."
+      },
+      {
+        "title": "Implementation",
+        "text": "Python CLI and FastAPI backend with frozen models, React dashboard and structured reporting."
+      },
+      {
+        "title": "Evaluation",
+        "text": "The repository includes QA tests and a project brief describing limitations and trade-offs."
+      }
+    ]
+  },
+  {
+    "slug": "christ-attendance",
+    "title": "CHRIST Attendance Viewer",
+    "subtitle": "Authentication, academic analytics and PWA",
+    "description": "Mobile-first attendance and marks viewer with OIDC authorization-code flow with PKCE, encrypted refresh-token storage and interactive attendance planning.",
+    "techStack": [
+      "TypeScript",
+      "OIDC",
+      "Keycloak",
+      "PostgreSQL",
+      "Recharts",
+      "PWA"
+    ],
+    "demoUrl": "https://christ-attendance-viewer.vercel.app",
+    "githubUrl": "https://github.com/M20A03/Christ-Attendace-System",
+    "thumbnailAlt": "Attendance viewer architecture",
+    "category": "Full-Stack",
+    "date": "2026",
+    "color": "from-blue-500/20 to-indigo-500/20",
+    "emoji": "",
+    "image": null,
+    "stats": "OIDC + PKCE · Attendance simulation · Offline app shell",
+    "highlights": [
+      "OIDC authorization-code flow using PKCE",
+      "Encrypted refresh-token storage and in-memory access tokens as documented",
+      "Interactive what-if attendance calculations and marks charts",
+      "Installable PWA with on-demand refresh"
+    ],
+    "outcome": "Demonstrates identity integration, applied calculation logic and mobile-first product design."
+  },
+  {
+    "slug": "event-pictures",
+    "title": "Event Pictures — Agent-based Campus Game",
+    "subtitle": "Multi-agent game architecture & real-time scoring",
+    "description": "Faculty-photo grid challenge with a Next.js interface and a Python A2A JSON-RPC 2.0 backend, featuring separate coordination, media and judging agents.",
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "Python",
+      "JSON-RPC 2.0",
+      "SQLite",
+      "Pillow"
+    ],
+    "demoUrl": null,
+    "githubUrl": "https://github.com/M20A03/event-pictures",
+    "thumbnailAlt": "Agent-based event game architecture",
+    "category": "Full-Stack",
+    "date": "Dec 2026",
+    "color": "from-cyan-500/20 to-blue-500/20",
+    "emoji": "",
+    "image": null,
+    "stats": "A2A agents · Server-owned game state · SQLite WAL",
+    "highlights": [
+      "Separate coordinator, catalog/media and judge/scoring agents",
+      "4×4 and 5×5 image slicing",
+      "Server-owned countdown, incremental scoring and round recovery",
+      "Signed administrator sessions and origin checks"
+    ],
+    "outcome": "Shows distributed application design, media processing and state-machine engineering."
+  },
+  {
+    "slug": "unichrist",
+    "title": "UniChrist",
+    "subtitle": "University experience prototype",
+    "description": "An independent university campus portal prototype with public-facing campus pages, programme discovery and portal navigation.",
+    "techStack": [
+      "C#",
+      "ASP.NET Core",
+      "Razor",
+      "CSS",
+      "JavaScript"
+    ],
+    "demoUrl": "https://unichrist.vercel.app",
+    "githubUrl": "https://github.com/M20A03/UniChrist",
+    "thumbnailAlt": "University portal architecture",
+    "category": "Full-Stack",
+    "date": "Dec 2026",
+    "color": "from-blue-500/20 to-slate-500/20",
+    "emoji": "",
+    "image": null,
+    "stats": "ASP.NET Core · Programme discovery · Responsive campus portal",
+    "highlights": [
+      "Campus information and public navigation",
+      "Interactive programme finder",
+      "Razor views and responsive front-end styles",
+      "Independent prototype, not an official university service"
+    ],
+    "outcome": "Demonstrates information architecture and server-rendered web development."
+  },
+  {
+    "slug": "open-source-hub",
+    "title": "Open Source Hub",
+    "subtitle": "Collaborative algorithm library & CI",
+    "description": "Collaborative Python repository featuring search algorithms, graph traversal, automated tests and contribution practices.",
+    "techStack": [
+      "Python",
+      "unittest",
+      "GitHub Actions"
+    ],
+    "demoUrl": null,
+    "githubUrl": "https://github.com/M20A03/Open-Source-Hub",
+    "thumbnailAlt": "Algorithm library and CI architecture",
+    "category": "Tools",
+    "date": "2026",
+    "color": "from-slate-500/20 to-blue-500/20",
+    "emoji": "",
+    "image": null,
+    "stats": "Binary search · BFS / DFS · Automated tests",
+    "highlights": [
+      "Iterative binary and sequential linear search",
+      "Breadth-first and depth-first traversal",
+      "Python unittest suite and automated CI",
+      "Collaborative repository with contribution guidelines"
+    ],
+    "outcome": "Provides inspectable evidence of algorithm fundamentals and collaborative engineering."
+  },
+  {
+    "slug": "adlure",
+    "title": "Adlure",
+    "subtitle": "Editorial digital experience",
+    "description": "A responsive marketing site for a UK market-expansion concept, combining editorial typography, interactive visual storytelling and a contact journey.",
+    "techStack": [
+      "Next.js",
+      "TypeScript",
+      "React",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "demoUrl": "https://adlure-nine.vercel.app",
+    "githubUrl": "https://github.com/M20A03/Adlure",
+    "thumbnailAlt": "Adlure editorial experience",
+    "category": "Frontend",
+    "date": "2026",
+    "color": "from-emerald-500/20 to-stone-500/20",
+    "emoji": "",
+    "image": null,
+    "stats": "Responsive editorial design · Scroll storytelling",
+    "highlights": [
+      "Editorial hero and service presentation",
+      "Helix and zoom-parallax visual components",
+      "Mobile and reduced-motion alternatives",
+      "Contact and booking interface"
+    ],
+    "outcome": "Demonstrates frontend composition, animation and responsive design."
   }
 ];
 
