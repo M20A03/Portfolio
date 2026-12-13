@@ -277,3 +277,14 @@
   -ms-overflow-style: none;
   scrollbar-width: none;
 }
+
+/* Maintain readable, stable text for reduced-motion and touch users. */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto !important; }
+  .animate-gradient, .animate-text-shimmer { animation: none !important; }
+  .animate-text-shimmer { background: none; color: var(--foreground); -webkit-text-fill-color: currentColor; }
+  .glass-card-premium { transition: none; }
+}
+@media (hover: none) {
+  .glass-card-premium { backdrop-filter: none; -webkit-backdrop-filter: none; }
+}
