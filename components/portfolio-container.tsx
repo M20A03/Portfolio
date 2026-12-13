@@ -86,8 +86,6 @@ export function PortfolioContainer() {
 
       <HeroSection />
 
-      <ProjectsSection />
-
       <SectionDivider />
 
       <motion.div {...sectionAnimation}>
@@ -102,6 +100,9 @@ export function PortfolioContainer() {
 
       <SectionDivider />
 
+      <ProjectsSection />
+
+      <SectionDivider flip />
 
       <motion.div {...sectionAnimation}>
         <ProofSection />

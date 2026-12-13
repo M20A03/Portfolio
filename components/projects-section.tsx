@@ -32,7 +32,8 @@ function ProjectVisual({ project, large }: {project:ProjectData;large:boolean}) 
   const details = editorial[project.slug];
   if (project.image && !failed) return (
     <div className={`relative overflow-hidden bg-muted border-b border-border/70 ${large ? "min-h-[245px] aspect-[16/10] lg:aspect-auto lg:min-h-[390px]" : "aspect-[16/10]"}`}>
-      <Image src={project.image} alt={project.thumbnailAlt || project.title} fill sizes={large?"(max-width: 1024px) 100vw, 55vw":"(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"} className="object-contain p-2 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.025]" onError={()=>setFailed(true)} />
+      <Image src={project.image} alt={project.thumbnailAlt || project.title} fill sizes={large?"(max-width: 1024px) 100vw, 55vw":"(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"} className="object-contain object-top p-2 transition-transform duration-700 ease-out motion-safe:group-hover:scale-[1.025]" onError={()=>setFailed(true)} />
+      {project.slug==="unichrist"&&<span className="absolute bottom-2 left-2 text-[10px] font-medium bg-background/95 text-foreground px-2 py-1 border border-border rounded">Browser test screenshot</span>}
     </div>
   );
   const nodes = details?.diagram || project.techStack.slice(0,3);
