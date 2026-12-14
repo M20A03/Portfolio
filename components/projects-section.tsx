@@ -23,7 +23,6 @@ const editorial: Record<string, {label:string; summary:string; evidence:string[]
   "roshan-enterprises":{label:"Commerce / Retail & wholesale",summary:"A dual-channel commerce platform with guest browsing, authenticated checkout and order history.",evidence:["Retail and wholesale journeys","Firebase authentication","Virtualized product lists"]},
   "gmt-mart":{label:"Commerce / Full-stack product",summary:"A grocery storefront with a Next.js interface, API backend and PostgreSQL data layer.",evidence:["Commerce workflows","Express API","PostgreSQL"]},
   credex:{label:"Fintech / AI-assisted analytics",summary:"An AI-spend auditing application with cost calculations, recommendations and a savings dashboard.",evidence:["Audit engine","Analytics dashboard","AI assistant"]},
-  "open-source-hub":{label:"Engineering / Open source",summary:"Collaborative Python algorithms with automated tests and CI.",evidence:["Graph traversal","Search algorithms","Unit tests"],diagram:["Algorithms","Test suite","CI checks"]},
   unichrist:{label:"Full-stack / Campus prototype",summary:"Independent university portal prototype with programme discovery and campus navigation.",evidence:["ASP.NET Core","Razor views","Programme finder"],diagram:["Campus pages","Programme finder","Portal navigation"]},
   adlure:{label:"Frontend / Digital experience",summary:"An editorial marketing experience for a UK expansion concept.",evidence:["Next.js","Responsive layout","Motion design"],diagram:["Brand story","Services","Contact"]},
 };

@@ -1142,33 +1142,6 @@ export const projectData: ProjectData[] = [
     "outcome": "Demonstrates information architecture and server-rendered web development."
   },
   {
-    "slug": "open-source-hub",
-    "title": "Open Source Hub",
-    "subtitle": "Collaborative algorithm library & CI",
-    "description": "Collaborative Python repository featuring search algorithms, graph traversal, automated tests and contribution practices.",
-    "techStack": [
-      "Python",
-      "unittest",
-      "GitHub Actions"
-    ],
-    "demoUrl": null,
-    "githubUrl": "https://github.com/M20A03/Open-Source-Hub",
-    "thumbnailAlt": "Algorithm library and CI architecture",
-    "category": "Tools",
-    "date": "2026",
-    "color": "from-slate-500/20 to-blue-500/20",
-    "emoji": "",
-    "image": null,
-    "stats": "Binary search · BFS / DFS · Automated tests",
-    "highlights": [
-      "Iterative binary and sequential linear search",
-      "Breadth-first and depth-first traversal",
-      "Python unittest suite and automated CI",
-      "Collaborative repository with contribution guidelines"
-    ],
-    "outcome": "Provides inspectable evidence of algorithm fundamentals and collaborative engineering."
-  },
-  {
     "slug": "adlure",
     "title": "Adlure",
     "subtitle": "Editorial digital experience",
