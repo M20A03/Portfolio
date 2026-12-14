@@ -227,7 +227,7 @@ export default function ResumePage() {
                 {
                   title: "StudyArchive — Academic Resource Platform & Document Hub",
                   tech: "Angular 21 SSR, TypeScript, Firebase Firestore & Auth, SCSS",
-                  link: "https://straw-hats-7795d.web.app",
+                  link: "https://study-archive-moodle.web.app",
                   points: [
                     "Engineered a full-stack campus resource platform with Angular 21 Standalone Components and Server-Side Rendering.",
                     "Implemented real-time Firebase Firestore synchronization, multi-course document indexing, and student peer review workflows.",

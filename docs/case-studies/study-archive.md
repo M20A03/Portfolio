@@ -2,7 +2,7 @@
 
 **Enterprise Full-Stack & Cross-Platform UX Architecture Overhaul**
 
-- **Live Production URL:** [straw-hats-7795d.web.app](https://straw-hats-7795d.web.app)
+- **Live Production URL:** [study-archive-moodle.web.app](https://study-archive-moodle.web.app)
 - **Source Code Repository:** [github.com/M20A03/StudyArchive](https://github.com/M20A03/StudyArchive)
 - **Core Technology Stack:** Angular 21 (Standalone Architecture, Signals, RxJS), Cloud Firestore, Node.js, SCSS Design Tokens, GitHub Actions CI/CD
 - **Role:** Lead Full-Stack Architect & SRE

@@ -659,7 +659,7 @@ export const projectData: ProjectData[] = [
     description:
       "A campus resource platform built to help students manage, share, and access study materials, notes, and previous year questions. Powered by Firebase real-time database for seamless collaboration.",
     techStack: ["HTML", "CSS", "JavaScript", "Firebase"],
-    demoUrl: "https://straw-hats-7795d.web.app",
+    demoUrl: "https://study-archive-moodle.web.app",
     githubUrl: "https://github.com/M20A03/StudyArchive",
     thumbnailAlt: "Study Archive Campus Material Platform Interface",
     category: "Full-Stack",

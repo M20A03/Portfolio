@@ -13,7 +13,7 @@ Comprehensive collection of **Senior Full-Stack Architect & Site Reliability Eng
 | **03** | [Credex AI Spend Intelligence](./credex.md) | AI SaaS Spend Optimization | Next.js 16, React 19, TS, Zustand, Recharts, Claude 3.7 Sonnet | [Live Demo](https://credex-sand.vercel.app) |
 | **04** | [Roshan Enterprises](./roshan-enterprises.md) | Omnichannel B2B/B2C Commerce | React 19, Vite, Firebase, Vanilla CSS Design Tokens | [Live Demo](https://e-commerce-roshan-enterprises-dhn.web.app) |
 | **05** | [Event Registration Desk](./event-registration-desk.md) | Event Check-In & Management | Express SSR, Supabase PostgreSQL, EJS, SRE & CI/CD | [Live Demo](https://github.com/M20A03/Event-Registration-Desk-System-main) |
-| **06** | [CampusShare (StudyArchive)](./study-archive.md) | Academic Resource Sharing Portal | Angular 21, Signals, Firestore, SWR Caching, SCSS | [Live Demo](https://straw-hats-7795d.web.app) |
+| **06** | [CampusShare (StudyArchive)](./study-archive.md) | Academic Resource Sharing Portal | Angular 21, Signals, Firestore, SWR Caching, SCSS | [Live Demo](https://study-archive-moodle.web.app) |
 | **07** | [Pokédex Lite](./pokedex-lite.md) | High-Performance PokéAPI Explorer | React 18, Vite 5, Firebase Auth, Vanilla CSS Tokens | [Live Demo](https://pokedex-deepsolv.web.app) |
 | **08** | [Sakthi Dental Clinic](./sakthi-dental-clinic.md) | Healthcare Practice Portal | React 19, Vite 8 / Rolldown, Tailwind CSS v4, Vitest | [Live Demo](https://www.sakthidentalclinic.in) |
 | **09** | [Space Explorer (DSA Simulation)](./search-algorithm-simulator.md) | Interactive CS Educational Platform | React 19, Vite, WebAudio API, Firebase, FastAPI | [Live Demo](https://linear-and-binary-search.vercel.app/) |
